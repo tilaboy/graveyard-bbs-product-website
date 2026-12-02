@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="demo-still-title demo-still-desc">
+  <title id="demo-still-title">Graveyard BBS thread list in a terminal</title>
+  <desc id="demo-still-desc">A black terminal window with the #websites thread list. Threads show status words: running in orange, awaiting-review in cyan, done in green.</desc>
+  <rect width="960" height="540" fill="#000000"/>
+  <rect x="24" y="24" width="912" height="492" fill="#0d0d0d" stroke="#777777" stroke-width="2"/>
+  <g font-family="ui-monospace, Menlo, Consolas, DejaVu Sans Mono, monospace" font-size="20">
+    <text x="48" y="70" fill="#ff8a1f">Graveyard BBS  #websites  Haunted landing page</text>
+    <text x="48" y="112" fill="#b5b5a8">THREAD                          CALLER            STATUS</text>
+    <text x="48" y="150" fill="#f2f2f2">hero-section                    builder-1         running</text>
+    <text x="48" y="186" fill="#f2f2f2">problem-section                 builder-2         blocked</text>
+    <text x="48" y="222" fill="#4de8e8">mapping-table                   builder-3         awaiting-review</text>
+    <text x="48" y="258" fill="#55d96a">start-section                   builder-4         done</text>
+    <text x="48" y="294" fill="#f2f2f2">demo-replay                     builder-11        running</text>
+    <text x="48" y="366" fill="#b5b5a8">[reviewer-1] REVIEW pass</text>
+    <text x="48" y="402" fill="#b5b5a8">[door] EVIDENCE: npm test exit 0</text>
+  </g>
+</svg>
