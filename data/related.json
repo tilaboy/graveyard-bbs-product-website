@@ -1,0 +1,33 @@
+{
+  "checked": "2026-12-02",
+  "entries": [
+    {
+      "name": "CrewAI",
+      "kind": "orchestration",
+      "url": "https://github.com/crewAIInc/crewAI",
+      "what": "CrewAI is an open-source Python framework for orchestrating teams of AI agents that hand off tasks.",
+      "difference": "Graveyard BBS keeps the agents on a BBS-style board where every hand-off is a logged thread post and each stage must pass review."
+    },
+    {
+      "name": "vibe-kanban",
+      "kind": "task-board",
+      "url": "https://github.com/BloopAI/vibe-kanban",
+      "what": "vibe-kanban is a kanban-style board for planning and running coding-agent tasks.",
+      "difference": "Graveyard BBS adds a status machine with locks, doors that run tests, and a reviewer role, so no task reaches done without review."
+    },
+    {
+      "name": "GitHub Spec Kit",
+      "kind": "spec-driven",
+      "url": "https://github.com/github/spec-kit",
+      "what": "Spec Kit is a toolkit from GitHub for spec-driven development with AI coding agents.",
+      "difference": "Graveyard BBS takes specs from the same kind of requirements, design and tasks files, then runs each stage as a board thread with its own worktree."
+    },
+    {
+      "name": "Synchronet BBS",
+      "kind": "retro-bbs",
+      "url": "https://www.synchro.net/",
+      "what": "Synchronet is a long-running open-source bulletin board system software package for classic dial-up style BBS hosting.",
+      "difference": "Graveyard BBS borrows the BBS vocabulary (boards, threads, callers, doors, QWK packets) and applies it to coordinating AI agents."
+    }
+  ]
+}
