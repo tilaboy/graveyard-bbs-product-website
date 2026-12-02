@@ -1,0 +1,14 @@
+/* Dark fog theme. This is the only file with colour literals (R9.2).
+   Every other stylesheet uses var(--name). */
+
+:root {
+  --bg: #000000;        /* black */
+  --fg: #f2f2f2;        /* ghost white, body text */
+  --muted: #b5b5a8;     /* bone grey, notes and captions */
+  --link: #4de8e8;      /* ectoplasm cyan, links and paths */
+  --accent: #ff8a1f;    /* pumpkin orange, headings, focus ring, buttons */
+  --error: #ff5555;     /* blood red, error and fallback notices */
+  --ok: #55d96a;        /* poison green, "Copied" */
+  --panel: #0d0d0d;     /* code and table background */
+  --rule: #777777;      /* borders, at least 3:1 against --bg for non-text */
+}
