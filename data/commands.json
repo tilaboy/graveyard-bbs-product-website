@@ -1,0 +1,23 @@
+{
+  "blocks": [
+    {
+      "id": "kirocrew",
+      "title": "Install the Kiro Crew app",
+      "needs": "Kiro Crew, Node 22+, git",
+      "lines": [
+        "kirocrew app install https://github.com/tilaboy/Graveyard-BBS.git --subdirectory app",
+        "kirocrew app enable graveyard-bbs"
+      ]
+    },
+    {
+      "id": "plain",
+      "title": "Run without Kiro Crew",
+      "needs": "Node 22+, git",
+      "lines": [
+        "git clone https://github.com/tilaboy/Graveyard-BBS.git && cd Graveyard-BBS",
+        "npm ci",
+        "node packages/server/bin/graveyard.mjs serve"
+      ]
+    }
+  ]
+}
