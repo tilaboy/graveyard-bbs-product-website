@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "node -e \"console.log('build: no build step yet (task 12 adds scripts/build.mjs)')\"",
+    "build": "node scripts/build.mjs",
     "test": "vitest run",
     "serve": "python3 -m http.server 8080"
   },
