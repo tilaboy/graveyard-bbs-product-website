@@ -1,0 +1,276 @@
+/* Layout, type, focus, panels, tables and motion. Colours come from theme.css only. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  overflow-wrap: break-word;
+}
+
+p,
+li,
+dd,
+figcaption {
+  max-width: 80ch;
+}
+
+main,
+section,
+header > nav {
+  max-width: 96ch;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+section {
+  padding-block: 1.5rem;
+}
+
+footer > * {
+  max-width: 96ch;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+a {
+  color: var(--link);
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+code,
+a {
+  overflow-wrap: anywhere;
+}
+
+/* Skip link: off screen until it takes focus. */
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip:focus,
+.skip:focus-visible {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  background: var(--bg);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Headings use the accent token, with an ASCII rule. */
+h1,
+h2,
+h3 {
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+h2::before {
+  content: "== ";
+}
+
+h2::after {
+  content: " ==";
+}
+
+/* Panels and code blocks. */
+.panel,
+.terminal {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 1rem;
+}
+
+pre {
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--rule);
+  white-space: pre;
+}
+
+/* Command blocks scroll inside themselves, never the page. */
+.cmd pre {
+  overflow-x: auto;
+}
+
+.cta a {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+/* Media never wider than its column. */
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tables. Under 40em each row becomes a stacked block with column names. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  color: var(--muted);
+}
+
+th,
+td {
+  border: 1px solid var(--rule);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+th {
+  color: var(--accent);
+}
+
+@media (max-width: 40em) {
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--rule);
+  }
+
+  td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+  }
+}
+
+/* Fog: a slow drift across the footer, 60 s per cycle. */
+footer {
+  padding-block: 1.5rem;
+  background-color: var(--bg);
+  background-image: linear-gradient(90deg, var(--bg), var(--panel), var(--bg));
+  background-size: 200% 100%;
+  animation: drift 60s linear infinite;
+}
+
+@keyframes drift {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+/* Hero bats: a text animation that crosses the hero once every 12 s. */
+.hero {
+  overflow: hidden;
+}
+
+.bats {
+  display: block;
+  white-space: pre;
+  color: var(--muted);
+  animation: bats-fly 12s linear infinite;
+}
+
+@keyframes bats-fly {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Cursor blinks at 1 Hz, well under the 3 flashes per second limit. */
+.cursor {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: every animation and transition becomes a static state (R9.6). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

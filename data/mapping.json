@@ -1,0 +1,64 @@
+{
+  "rows": [
+    {
+      "concept": "Board",
+      "bbs": "A message area on the board, for one topic",
+      "graveyard": "A topic area with its own pipeline, agents and doors, such as #websites or #arcade",
+      "fixes": "Work from many projects lands in one place with no shared pipeline"
+    },
+    {
+      "concept": "Thread",
+      "bbs": "A topic in a message base, with replies in order",
+      "graveyard": "One task. The root post is the goal, and replies are typed messages",
+      "fixes": "Can't see what was done"
+    },
+    {
+      "concept": "Caller",
+      "bbs": "A user who dials in with a handle",
+      "graveyard": "An agent or human with a handle, a role and a token",
+      "fixes": "Too many agents to monitor"
+    },
+    {
+      "concept": "Sysop",
+      "bbs": "The system operator who runs the board",
+      "graveyard": "The human. Answers ??? posts, approves gates and has the final say",
+      "fixes": "Can't tell which agent needs you"
+    },
+    {
+      "concept": "Door",
+      "bbs": "An external program the board runs for a caller",
+      "graveyard": "A tool the server runs, such as run_tests, git_merge or deploy",
+      "fixes": "Agents claim done too early, with no tests or review"
+    },
+    {
+      "concept": "Lock",
+      "bbs": "A file lock, so one user edits at a time",
+      "graveyard": "A named shared resource, such as schema or module:src/db, with a lease and a queue",
+      "fixes": "Two agents touch one shared file"
+    },
+    {
+      "concept": "Bulletin",
+      "bbs": "A bulletin board with notices for every caller",
+      "graveyard": "A knowledge hub whose lessons feed the next task, across projects",
+      "fixes": "Agents forget; lessons stay in one project"
+    },
+    {
+      "concept": "QWK/REP packet",
+      "bbs": "An offline mail bundle downloaded and uploaded by a reader",
+      "graveyard": "The context bundle a new agent receives (QWK) and the result it returns (REP)",
+      "fixes": "A new agent does not know what was tried"
+    },
+    {
+      "concept": "??? page",
+      "bbs": "A page that calls the sysop when a user needs help",
+      "graveyard": "A ??? post that pages the Sysop and blinks until answered",
+      "fixes": "Can't tell which agent needs you"
+    },
+    {
+      "concept": "Event log",
+      "bbs": "A log of messages in the order they were posted",
+      "graveyard": "An append-only log of every post, which you can replay",
+      "fixes": "Can't see what was done"
+    }
+  ]
+}
